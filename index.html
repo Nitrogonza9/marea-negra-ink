@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marea Negra Ink — Estudio de Tatuajes | Punta del Este</title>
+<meta name="description" content="Estudio de tatuajes premium en Punta del Este, Uruguay. Arte que permanece. Realismo, blackwork, fineline, acuarela y más.">
+<meta name="keywords" content="tatuajes punta del este, tattoo uruguay, estudio tatuajes, marea negra ink, blackwork, realismo">
+<meta property="og:title" content="Marea Negra Ink — Punta del Este">
+<meta property="og:description" content="Arte que permanece. Estudio de tatuajes premium en Punta del Este, Uruguay.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=1200&q=85">
+<meta property="og:url" content="https://mareanegrink.pages.dev">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mareanegrink.pages.dev">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font: inherit; }
+ul { list-style: none; }
+input, textarea, select { font: inherit; }
+
+/* ── CSS VARIABLES ────────────────────────────────────────── */
+:root {
+  --bg:        #080808;
+  --bg2:       #0f0f0f;
+  --bg3:       #161616;
+  --bg4:       #1e1e1e;
+  --border:    #252525;
+  --border2:   #333;
+  --text:      #f0ece8;
+  --text2:     #999;
+  --text3:     #555;
+  --red:       #c41e3a;
+  --red-dark:  #8b1429;
+  --red-glow:  rgba(196,30,58,0.20);
+  --gold:      #c9a84c;
+  --gold-dim:  rgba(201,168,76,0.15);
+  --ff-display:'Bebas Neue', sans-serif;
+  --ff-head:   'Oswald', sans-serif;
+  --ff-body:   'Inter', sans-serif;
+  --nav-h:     68px;
+  --r:         6px;
+  --tr:        0.3s cubic-bezier(0.4,0,0.2,1);
+  --sh:        0 8px 40px rgba(0,0,0,0.7);
+  --sh-red:    0 0 40px rgba(196,30,58,0.25);
+}
+
+/* ── TYPOGRAPHY ───────────────────────────────────────────── */
+body {
+  font-family: var(--ff-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4 { line-height: 1.1; }
+.display   { font-family: var(--ff-display); letter-spacing: 0.04em; }
+.oswald    { font-family: var(--ff-head); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.section-label {
+  font-family: var(--ff-head);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.section-label::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+/* ── GRAIN OVERLAY ────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+
+/* ── SCROLLBAR ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--red-dark); border-radius: 2px; }
+
+/* ── PRELOADER ────────────────────────────────────────────── */
+#preloader {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#preloader.hide { opacity: 0; visibility: hidden; }
+.pre-logo {
+  font-family: var(--ff-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: 0.08em;
+  color: var(--text);
+  position: relative;
+}
+.pre-logo span { color: var(--red); }
+.pre-bar {
+  width: 120px; height: 1px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.pre-bar::after {
+  content: '';
+  position: absolute;
+  left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: var(--red);
+  animation: preBar 1.8s ease forwards;
+}
+@keyframes preBar { to { left: 0; } }
+
+/* ── NAV ──────────────────────────────────────────────────── */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  transition: background var(--tr), border-color var(--tr);
+  border-bottom: 1px solid transparent;
+}
+#nav.scrolled {
+  background: rgba(8,8,8,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--border);
+}
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.nav-logo span { color: var(--red); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  margin: 0 auto;
+}
+.nav-links a {
+  font-family: var(--ff-head);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text2);
+  transition: color var(--tr);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--red);
+  transition: width var(--tr);
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { width: 100%; }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+.lang-switcher {
+  display: flex;
+  gap: 0.15rem;
+}
+.lang-btn {
+  font-family: var(--ff-head);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 0.3rem 0.55rem;
+  border-radius: 3px;
+  color: var(--text3);
+  transition: color var(--tr), background var(--tr);
+}
+.lang-btn:hover, .lang-btn.active {
+  color: var(--red);
+  background: var(--red-glow);
+}
+.nav-cta {
+  font-family: var(--ff-head);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.2rem;
+  background: var(--red);
+  color: var(--text);
+  border-radius: var(--r);
+  transition: background var(--tr), box-shadow var(--tr);
+}
+.nav-cta:hover {
+  background: #e02244;
+  box-shadow: var(--sh-red);
+}
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+.burger span {
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--text);
+  transition: transform var(--tr), opacity var(--tr);
+}
+.burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu */
+#mobile-menu {
+  position: fixed;
+  top: var(--nav-h); left: 0; right: 0;
+  background: rgba(8,8,8,0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transform: translateY(-110%);
+  transition: transform var(--tr);
+  z-index: 999;
+}
+#mobile-menu.open { transform: translateY(0); }
+#mobile-menu a {
+  font-family: var(--ff-head);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text2);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+#mobile-menu a:hover { color: var(--red); }
+.mobile-langs {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+#inicio {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=1920&q=85');
+  background-size: cover;
+  background-position: center 30%;
+  transform: scale(1.04);
+  transition: transform 8s ease;
+}
+#inicio.loaded .hero-bg { transform: scale(1); }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8,8,8,0.98) 0%,
+    rgba(8,8,8,0.55) 50%,
+    rgba(8,8,8,0.20) 100%
+  );
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 5rem);
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s ease forwards;
+}
+.hero-eyebrow-line {
+  width: 50px; height: 1px;
+  background: var(--red);
+}
+.hero-eyebrow-text {
+  font-family: var(--ff-head);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero-title {
+  font-family: var(--ff-display);
+  font-size: clamp(4rem, 13vw, 11rem);
+  letter-spacing: 0.03em;
+  line-height: 0.9;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.5s ease forwards;
+}
+.hero-title .accent { color: var(--red); }
+.hero-subtitle {
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-weight: 300;
+  color: var(--text2);
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.7s ease forwards;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.9s ease forwards;
+}
+.btn-primary {
+  font-family: var(--ff-head);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.2rem;
+  background: var(--red);
+  color: #fff;
+  border-radius: var(--r);
+  transition: background var(--tr), box-shadow var(--tr), transform var(--tr);
+  border: 1px solid var(--red);
+}
+.btn-primary:hover {
+  background: #e02244;
+  box-shadow: var(--sh-red);
+  transform: translateY(-2px);
+}
+.btn-outline {
+  font-family: var(--ff-head);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.2rem;
+  background: transparent;
+  color: var(--text);
+  border-radius: var(--r);
+  border: 1px solid var(--border2);
+  transition: border-color var(--tr), color var(--tr), transform var(--tr);
+}
+.btn-outline:hover {
+  border-color: var(--red);
+  color: var(--red);
+  transform: translateY(-2px);
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  right: clamp(1.25rem, 5vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text3);
+  font-family: var(--ff-head);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 1s 1.2s ease forwards;
+}
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--red), transparent);
+  animation: scrollPulse 2s infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.1); }
+}
+
+/* ── STATS BAR ────────────────────────────────────────────── */
+#stats {
+  background: var(--bg3);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem clamp(1.25rem, 5vw, 5rem);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat-item {
+  text-align: center;
+  padding: 1rem;
+  position: relative;
+}
+.stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 20%;
+  height: 60%;
+  width: 1px;
+  background: var(--border);
+}
+.stat-number {
+  font-family: var(--ff-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--text);
+  line-height: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.1em;
+}
+.stat-number .plus, .stat-number .k {
+  font-size: 0.4em;
+  color: var(--red);
+  margin-top: 0.2em;
+}
+.stat-label {
+  font-family: var(--ff-head);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-top: 0.4rem;
+}
+
+/* ── ABOUT ────────────────────────────────────────────────── */
+#nosotros {
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--r);
+  filter: grayscale(20%);
+}
+.about-img-accent {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1.5rem;
+  width: 60%;
+  aspect-ratio: 1;
+  border: 1px solid var(--red);
+  border-radius: var(--r);
+  z-index: -1;
+  opacity: 0.4;
+}
+.about-badge {
+  position: absolute;
+  top: 2rem;
+  right: -2rem;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  padding: 1.25rem;
+  border-radius: var(--r);
+  text-align: center;
+  min-width: 120px;
+  box-shadow: var(--sh);
+}
+.about-badge-num {
+  font-family: var(--ff-display);
+  font-size: 2.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.about-badge-text {
+  font-family: var(--ff-head);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-top: 0.25rem;
+}
+.about-text h2 {
+  font-family: var(--ff-display);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 0.95;
+  margin-bottom: 1.5rem;
+}
+.about-text h2 em {
+  font-style: normal;
+  color: var(--red);
+}
+.about-text p {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text2);
+  margin-bottom: 1.5rem;
+}
+.about-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.pillar {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.25rem;
+  transition: border-color var(--tr);
+}
+.pillar:hover { border-color: var(--red-dark); }
+.pillar-icon {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+.pillar h4 {
+  font-family: var(--ff-head);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+.pillar p {
+  font-size: 0.8rem;
+  color: var(--text3);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── SECTION WRAPPER ──────────────────────────────────────── */
+.section-wrap {
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+}
+.section-head {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.section-title {
+  font-family: var(--ff-display);
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  color: var(--text);
+}
+.section-title em { font-style: normal; color: var(--red); }
+
+/* ── ESTILOS / SERVICES ───────────────────────────────────── */
+#estilos { background: var(--bg2); }
+.styles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.style-card {
+  background: var(--bg3);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: background var(--tr);
+  overflow: hidden;
+  cursor: default;
+}
+.style-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform var(--tr);
+}
+.style-card:hover { background: var(--bg4); }
+.style-card:hover::before { transform: scaleX(1); }
+.style-num {
+  font-family: var(--ff-display);
+  font-size: 4rem;
+  color: var(--border2);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  transition: color var(--tr);
+}
+.style-card:hover .style-num { color: var(--red-dark); }
+.style-card h3 {
+  font-family: var(--ff-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.style-card p {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text2);
+}
+.style-tag {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-family: var(--ff-head);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+}
+
+/* ── GALERÍA ──────────────────────────────────────────────── */
+#galeria {
+  padding: clamp(4rem, 10vw, 8rem) 0;
+}
+#galeria .section-head {
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+}
+.gallery-track-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.gallery-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  will-change: transform;
+}
+.gallery-slide {
+  flex: 0 0 calc(33.333% - 10px);
+  margin-right: 15px;
+}
+.gallery-slide img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  filter: grayscale(30%) brightness(0.85);
+  transition: filter var(--tr), transform 0.5s ease;
+  border-radius: var(--r);
+}
+.gallery-slide:hover img {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.02);
+}
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem clamp(1.25rem, 5vw, 5rem) 0;
+}
+.gallery-btn {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color var(--tr), background var(--tr);
+}
+.gallery-btn:hover {
+  border-color: var(--red);
+  background: var(--red-glow);
+}
+.gallery-btn svg { width: 18px; height: 18px; stroke: var(--text); }
+.gallery-dots {
+  display: flex;
+  gap: 6px;
+}
+.gallery-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border2);
+  transition: background var(--tr), transform var(--tr);
+}
+.gallery-dot.active {
+  background: var(--red);
+  transform: scale(1.4);
+}
+
+/* ── ARTISTAS ─────────────────────────────────────────────── */
+#artistas { background: var(--bg2); }
+.artists-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.artist-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  transition: border-color var(--tr), transform var(--tr);
+}
+.artist-card:hover {
+  border-color: var(--red-dark);
+  transform: translateY(-6px);
+}
+.artist-img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(40%) brightness(0.85);
+  transition: filter var(--tr);
+}
+.artist-card:hover .artist-img {
+  filter: grayscale(10%) brightness(1);
+}
+.artist-info {
+  padding: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.artist-name {
+  font-family: var(--ff-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+.artist-specialty {
+  font-family: var(--ff-head);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.75rem;
+}
+.artist-bio {
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text3);
+}
+.artist-social {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.artist-social a {
+  font-family: var(--ff-head);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text3);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.75rem;
+  border-radius: 3px;
+  transition: color var(--tr), border-color var(--tr);
+}
+.artist-social a:hover { color: var(--red); border-color: var(--red); }
+
+/* ── PROCESO ──────────────────────────────────────────────── */
+#proceso {
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+  background: var(--bg);
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.process-grid::before {
+  content: '';
+  position: absolute;
+  top: 2.5rem;
+  left: calc(12.5%);
+  right: calc(12.5%);
+  height: 1px;
+  background: linear-gradient(to right, var(--border), var(--red), var(--border));
+  z-index: 0;
+}
+.process-step {
+  text-align: center;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.step-num-wrap {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  position: relative;
+  transition: border-color var(--tr), background var(--tr);
+}
+.process-step:hover .step-num-wrap {
+  border-color: var(--red);
+  background: var(--red-glow);
+}
+.step-num {
+  font-family: var(--ff-display);
+  font-size: 1.4rem;
+  color: var(--red);
+}
+.process-step h3 {
+  font-family: var(--ff-head);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.process-step p {
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text3);
+}
+
+/* ── TESTIMONIOS ──────────────────────────────────────────── */
+#testimonios {
+  background: var(--bg2);
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+}
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.testi-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 2rem;
+  position: relative;
+  transition: border-color var(--tr);
+}
+.testi-card:hover { border-color: var(--border2); }
+.testi-stars {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+.testi-text {
+  font-size: 0.9rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--text2);
+  margin-bottom: 1.5rem;
+}
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+.testi-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bg4);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  color: var(--red);
+  flex-shrink: 0;
+}
+.testi-name {
+  font-family: var(--ff-head);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.testi-loc {
+  font-size: 0.72rem;
+  color: var(--text3);
+  margin-top: 0.1rem;
+}
+
+/* ── CONTACTO ─────────────────────────────────────────────── */
+#contacto {
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: start;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.contact-info h3 {
+  font-family: var(--ff-display);
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  margin-bottom: 1rem;
+}
+.contact-info > p {
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text2);
+  margin-bottom: 2.5rem;
+}
+.contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.contact-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--r);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.contact-item-label {
+  font-family: var(--ff-head);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 0.25rem;
+}
+.contact-item-val {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.contact-form {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 2.5rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.form-group.full { grid-column: 1 / -1; }
+label {
+  font-family: var(--ff-head);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+input, textarea, select {
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border-color var(--tr);
+  width: 100%;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--red);
+}
+input::placeholder, textarea::placeholder { color: var(--text3); }
+select option { background: var(--bg4); }
+textarea { resize: vertical; min-height: 120px; }
+.form-submit {
+  width: 100%;
+  font-family: var(--ff-head);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 1rem;
+  background: var(--red);
+  color: #fff;
+  border-radius: var(--r);
+  border: 1px solid var(--red);
+  transition: background var(--tr), box-shadow var(--tr);
+  margin-top: 0.5rem;
+}
+.form-submit:hover {
+  background: #e02244;
+  box-shadow: var(--sh-red);
+}
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 5rem) 2rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand .footer-logo {
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+.footer-brand .footer-logo span { color: var(--red); }
+.footer-brand p {
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text3);
+  max-width: 260px;
+  margin: 0.75rem 0 1.5rem;
+}
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+}
+.social-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--r);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  transition: border-color var(--tr), background var(--tr);
+}
+.social-btn:hover {
+  border-color: var(--red);
+  background: var(--red-glow);
+}
+.footer-col h4 {
+  font-family: var(--ff-head);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+.footer-col ul { display: flex; flex-direction: column; gap: 0.75rem; }
+.footer-col ul li a {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--text3);
+  transition: color var(--tr);
+}
+.footer-col ul li a:hover { color: var(--red); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--text3);
+}
+.footer-love {
+  font-size: 0.75rem;
+  color: var(--text3);
+}
+.footer-love span { color: var(--red); }
+
+/* ── WHATSAPP FLOAT ───────────────────────────────────────── */
+#wa-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.wa-tooltip {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: var(--r);
+  padding: 0.6rem 1rem;
+  font-family: var(--ff-head);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text2);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity var(--tr), transform var(--tr);
+  pointer-events: none;
+}
+#wa-float:hover .wa-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+.wa-btn {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  transition: transform var(--tr), box-shadow var(--tr);
+  flex-shrink: 0;
+}
+.wa-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+}
+.wa-btn svg { width: 26px; height: 26px; fill: #fff; }
+
+/* ── ANIMATIONS ───────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── FORM SUCCESS ─────────────────────────────────────────── */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 3rem 2rem;
+}
+.form-success.show { display: block; }
+.form-success svg { margin: 0 auto 1rem; }
+.form-success h3 {
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.form-success p { color: var(--text3); font-size: 0.9rem; }
+
+/* ── DIVIDER ──────────────────────────────────────────────── */
+.red-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--red), transparent);
+  margin: 0;
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .styles-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .gallery-slide { flex: 0 0 calc(50% - 8px); }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .burger { display: flex; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-img-wrap { order: -1; }
+  .about-badge { display: none; }
+  .artists-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2)::after { display: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .process-grid::before { display: none; }
+  .footer-top { grid-template-columns: 1fr; }
+  .styles-grid { grid-template-columns: 1fr; }
+  .gallery-slide { flex: 0 0 calc(80% - 8px); }
+  .about-pillars { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-logo">MAREA<span>NEGRA</span></div>
+  <div class="pre-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#inicio" class="nav-logo">MAREA<span>·</span>NEGRA</a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li>
+    <li><a href="#estilos" data-i18n="nav.styles">Estilos</a></li>
+    <li><a href="#galeria" data-i18n="nav.gallery">Galería</a></li>
+    <li><a href="#artistas" data-i18n="nav.artists">Artistas</a></li>
+    <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('es')">ES</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('pt')">PT</button>
+    </div>
+    <a href="#contacto" class="nav-cta" data-i18n="nav.cta">Reservar</a>
+    <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <a href="#nosotros" onclick="toggleMenu()" data-i18n="nav.about">Nosotros</a>
+  <a href="#estilos" onclick="toggleMenu()" data-i18n="nav.styles">Estilos</a>
+  <a href="#galeria" onclick="toggleMenu()" data-i18n="nav.gallery">Galería</a>
+  <a href="#artistas" onclick="toggleMenu()" data-i18n="nav.artists">Artistas</a>
+  <a href="#contacto" onclick="toggleMenu()" data-i18n="nav.contact">Contacto</a>
+  <div class="mobile-langs">
+    <button class="lang-btn active" onclick="setLang('es');toggleMenu()">ES</button>
+    <button class="lang-btn" onclick="setLang('en');toggleMenu()">EN</button>
+    <button class="lang-btn" onclick="setLang('pt');toggleMenu()">PT</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text" data-i18n="hero.eyebrow">Punta del Este · Uruguay</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-i18n="hero.title1">ARTE</span><br>
+      <span data-i18n="hero.title2">EN TU</span><br>
+      <span class="accent" data-i18n="hero.title3">PIEL</span>
+    </h1>
+    <p class="hero-subtitle" data-i18n="hero.subtitle">
+      Tatuajes que cuentan historias. Arte que trasciende. Un estudio donde cada trazo es una obra permanente.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary" data-i18n="hero.cta1">Reservar sesión</a>
+      <a href="#galeria" class="btn-outline" data-i18n="hero.cta2">Ver portfolio</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-i18n="hero.scroll">scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number"><span class="counter" data-target="10">0</span><span class="plus">+</span></div>
+      <div class="stat-label" data-i18n="stats.years">Años de arte</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-number"><span class="counter" data-target="3000">0</span><span class="plus">+</span></div>
+      <div class="stat-label" data-i18n="stats.tattoos">Tatuajes únicos</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-number"><span class="counter" data-target="3">0</span></div>
+      <div class="stat-label" data-i18n="stats.artists">Artistas</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-number"><span class="counter" data-target="5">0</span><span class="plus">★</span></div>
+      <div class="stat-label" data-i18n="stats.rating">Rating Google</div>
+    </div>
+  </div>
+</section>
+
+<div class="red-divider"></div>
+
+<!-- ABOUT -->
+<section id="nosotros" class="section-wrap" style="padding-top:clamp(4rem,10vw,8rem)">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img class="about-img" src="https://images.unsplash.com/photo-1590247813776-ae8fe62fbe7a?w=900&q=85" alt="Artista tatuando en Marea Negra Ink" loading="lazy">
+      <div class="about-img-accent"></div>
+      <div class="about-badge">
+        <div class="about-badge-num">10</div>
+        <div class="about-badge-text" data-i18n="about.badge">Años en Punta</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label" data-i18n="about.label">Nuestra historia</div>
+      <h2 class="reveal">
+        <span data-i18n="about.title1">Tinta.</span><br>
+        <span data-i18n="about.title2">Arte.</span><br>
+        <em data-i18n="about.title3">Identidad.</em>
+      </h2>
+      <p class="reveal" data-i18n="about.p1">
+        Somos Marea Negra Ink, el estudio de tatuajes premium de Punta del Este. Nacimos de la pasión por el arte corporal y el amor por esta ciudad única, donde el océano Atlántico se encuentra con el lujo y la creatividad.
+      </p>
+      <p class="reveal" data-i18n="about.p2">
+        Cada diseño es una conversación entre el artista y vos. Usamos tintas de la más alta calidad, técnicas de vanguardia y creamos en un ambiente seguro, esterilizado y lleno de inspiración.
+      </p>
+      <div class="about-pillars reveal">
+        <div class="pillar">
+          <span class="pillar-icon">⚕️</span>
+          <h4 data-i18n="about.pillar1.title">Esterilización total</h4>
+          <p data-i18n="about.pillar1.desc">Protocolo médico en cada sesión. Tu seguridad es lo primero.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">🎨</span>
+          <h4 data-i18n="about.pillar2.title">Arte personalizado</h4>
+          <p data-i18n="about.pillar2.desc">Cada diseño es único. Nunca repetimos un tatuaje.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">🌊</span>
+          <h4 data-i18n="about.pillar3.title">Esencia Punta del Este</h4>
+          <p data-i18n="about.pillar3.desc">Estética atlántica, alma uruguaya, nivel internacional.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">✒️</span>
+          <h4 data-i18n="about.pillar4.title">Tintas premium</h4>
+          <p data-i18n="about.pillar4.desc">Importadas de Europa. Colores vivos que duran décadas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTILOS -->
+<section id="estilos" class="section-wrap">
+  <div class="section-head">
+    <div class="section-label" data-i18n="styles.label">Lo que hacemos</div>
+    <h2 class="section-title reveal">
+      <span data-i18n="styles.title1">NUESTROS</span><br>
+      <em data-i18n="styles.title2">ESTILOS</em>
+    </h2>
+  </div>
+  <div class="styles-grid">
+    <div class="style-card reveal">
+      <div class="style-num">01</div>
+      <h3 data-i18n="styles.s1.name">Realismo</h3>
+      <p data-i18n="styles.s1.desc">Retratos, naturaleza y escenas con una fidelidad fotográfica impresionante. Luz, sombra y textura en cada milímetro.</p>
+      <span class="style-tag" data-i18n="styles.s1.tag">Hiperrealismo · Retratos</span>
+    </div>
+    <div class="style-card reveal reveal-delay-1">
+      <div class="style-num">02</div>
+      <h3 data-i18n="styles.s2.name">Blackwork</h3>
+      <p data-i18n="styles.s2.desc">Tinta negra pura. Diseños audaces, contrastes dramáticos y patrones que hablan sin necesitar color.</p>
+      <span class="style-tag" data-i18n="styles.s2.tag">Tribal · Ilustración · Dark</span>
+    </div>
+    <div class="style-card reveal reveal-delay-2">
+      <div class="style-num">03</div>
+      <h3 data-i18n="styles.s3.name">Fine Line</h3>
+      <p data-i18n="styles.s3.desc">Líneas ultrafinas, detalles minuciosos. Delicadeza convertida en arte permanente sobre tu piel.</p>
+      <span class="style-tag" data-i18n="styles.s3.tag">Minimalismo · Delicado</span>
+    </div>
+    <div class="style-card reveal">
+      <div class="style-num">04</div>
+      <h3 data-i18n="styles.s4.name">Acuarela</h3>
+      <p data-i18n="styles.s4.desc">Manchas de color fluido, sin contornos rígidos. Como pintar sobre lienzo, pero el lienzo sos vos.</p>
+      <span class="style-tag" data-i18n="styles.s4.tag">Color · Expresionismo</span>
+    </div>
+    <div class="style-card reveal reveal-delay-1">
+      <div class="style-num">05</div>
+      <h3 data-i18n="styles.s5.name">Geométrico</h3>
+      <p data-i18n="styles.s5.desc">Precisión matemática, simetría perfecta. Formas que conectan el arte con el cosmos.</p>
+      <span class="style-tag" data-i18n="styles.s5.tag">Mandala · Sagrado · Exactitud</span>
+    </div>
+    <div class="style-card reveal reveal-delay-2">
+      <div class="style-num">06</div>
+      <h3 data-i18n="styles.s6.name">Neo Tradicional</h3>
+      <p data-i18n="styles.s6.desc">Lo clásico reinventado. Colores vibrantes, líneas sólidas y motivos que honran la historia del tatuaje.</p>
+      <span class="style-tag" data-i18n="styles.s6.tag">Old School · Moderno</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria" style="padding:clamp(4rem,10vw,8rem) 0;">
+  <div class="section-head" style="padding:0 clamp(1.25rem,5vw,5rem); margin-bottom:2.5rem;">
+    <div class="section-label" data-i18n="gallery.label">Portfolio</div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+      <h2 class="section-title reveal">
+        <span data-i18n="gallery.title1">NUESTRO</span><br>
+        <em data-i18n="gallery.title2">TRABAJO</em>
+      </h2>
+      <p style="font-size:0.85rem;font-weight:300;color:var(--text3);max-width:320px;text-align:right;" data-i18n="gallery.subtitle">
+        Cada pieza es única. Explorá nuestro portfolio y encontrá la inspiración para tu próxima obra.
+      </p>
+    </div>
+  </div>
+  <div class="gallery-track-wrap">
+    <div class="gallery-track" id="gallery-track">
+      <div class="gallery-slide" style="margin-left:clamp(1.25rem,5vw,5rem)">
+        <img src="https://images.unsplash.com/photo-1580974928064-f0aeef70895a?w=600&q=80" alt="Portfolio tattoo 1" loading="lazy">
+      </div>
+      <div class="gallery-slide">
+        <img src="https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?w=600&q=80" alt="Portfolio tattoo 2" loading="lazy">
+      </div>
+      <div class="gallery-slide">
+        <img src="https://images.unsplash.com/photo-1542382257-80dedb977a5c?w=600&q=80" alt="Portfolio tattoo 3" loading="lazy">
+      </div>
+      <div class="gallery-slide">
+        <img src="https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=600&q=80" alt="Portfolio tattoo 4" loading="lazy">
+      </div>
+      <div class="gallery-slide">
+        <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=600&q=80" alt="Portfolio tattoo 5" loading="lazy">
+      </div>
+      <div class="gallery-slide">
+        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80" alt="Portfolio tattoo 6" loading="lazy">
+      </div>
+      <div class="gallery-slide">
+        <img src="https://images.unsplash.com/photo-1509460913899-515f1df34fea?w=600&q=80" alt="Portfolio tattoo 7" loading="lazy">
+      </div>
+      <div class="gallery-slide">
+        <img src="https://images.unsplash.com/photo-1590505906834-46b3eb916574?w=600&q=80" alt="Portfolio tattoo 8" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="gallery-controls">
+    <button class="gallery-btn" id="gallery-prev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+    <button class="gallery-btn" id="gallery-next" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+    <div class="gallery-dots" id="gallery-dots"></div>
+  </div>
+</section>
+
+<!-- ARTISTAS -->
+<section id="artistas" class="section-wrap">
+  <div class="section-head">
+    <div class="section-label" data-i18n="artists.label">El equipo</div>
+    <h2 class="section-title reveal">
+      <span data-i18n="artists.title1">NUESTROS</span><br>
+      <em data-i18n="artists.title2">ARTISTAS</em>
+    </h2>
+  </div>
+  <div class="artists-grid">
+    <div class="artist-card reveal">
+      <img class="artist-img" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&q=80" alt="Luna — Artista" loading="lazy">
+      <div class="artist-info">
+        <div class="artist-name">Luna</div>
+        <div class="artist-specialty" data-i18n="artists.a1.specialty">Realismo · Fine Line</div>
+        <p class="artist-bio" data-i18n="artists.a1.bio">10 años convirtiendo emociones en arte permanente. Luna trabaja con una sensibilidad única que hace que cada retrato cobre vida.</p>
+        <div class="artist-social">
+          <a href="#" data-i18n="artists.viewwork">Ver trabajo</a>
+          <a href="#contacto">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="artist-card reveal reveal-delay-1">
+      <img class="artist-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Marco — Artista" loading="lazy">
+      <div class="artist-info">
+        <div class="artist-name">Marco</div>
+        <div class="artist-specialty" data-i18n="artists.a2.specialty">Blackwork · Geométrico</div>
+        <p class="artist-bio" data-i18n="artists.a2.bio">Especialista en geometría sagrada y blackwork. Sus diseños geométricos son reconocidos en toda América del Sur.</p>
+        <div class="artist-social">
+          <a href="#" data-i18n="artists.viewwork">Ver trabajo</a>
+          <a href="#contacto">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div class="artist-card reveal reveal-delay-2">
+      <img class="artist-img" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&q=80" alt="Valentina — Artista" loading="lazy">
+      <div class="artist-info">
+        <div class="artist-name">Valentina</div>
+        <div class="artist-specialty" data-i18n="artists.a3.specialty">Acuarela · Neo Tradicional</div>
+        <p class="artist-bio" data-i18n="artists.a3.bio">Colorista excepcional con formación en bellas artes. Sus acuarelas en piel son explosiones de vida y expresión.</p>
+        <div class="artist-social">
+          <a href="#" data-i18n="artists.viewwork">Ver trabajo</a>
+          <a href="#contacto">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div style="padding:clamp(4rem,10vw,8rem) clamp(1.25rem,5vw,5rem)">
+    <div class="section-head">
+      <div class="section-label" data-i18n="process.label">Cómo funciona</div>
+      <h2 class="section-title reveal">
+        <span data-i18n="process.title1">TU CAMINO</span><br>
+        <em data-i18n="process.title2">A LA TINTA</em>
+      </h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="step-num-wrap"><span class="step-num">01</span></div>
+        <h3 data-i18n="process.s1.title">Consulta inicial</h3>
+        <p data-i18n="process.s1.desc">Hablamos sobre tu idea, el estilo que buscás y el lugar en el cuerpo. Sin compromiso.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num-wrap"><span class="step-num">02</span></div>
+        <h3 data-i18n="process.s2.title">Diseño custom</h3>
+        <p data-i18n="process.s2.desc">Tu artista crea un diseño exclusivo para vos. Lo refinamos juntos hasta que sea perfecto.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num-wrap"><span class="step-num">03</span></div>
+        <h3 data-i18n="process.s3.title">Reservás tu sesión</h3>
+        <p data-i18n="process.s3.desc">Elegís fecha y horario. Un depósito reserva tu lugar con el artista.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num-wrap"><span class="step-num">04</span></div>
+        <h3 data-i18n="process.s4.title">Arte para siempre</h3>
+        <p data-i18n="process.s4.desc">El día de la sesión, te recibimos, preparamos todo y creamos tu obra. Para toda la vida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="red-divider"></div>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="section-wrap">
+    <div class="section-head">
+      <div class="section-label" data-i18n="testi.label">Qué dicen</div>
+      <h2 class="section-title reveal" data-i18n="testi.title">CLIENTES<br><em>QUE VOLVIERON</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-i18n="testi.t1.text">"Luna es una artista increíble. Me hizo un retrato de mi abuela que me hace llorar cada vez que lo veo. El detalle es fotográfico. Los mejores de Uruguay sin duda."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Sofía M.</div>
+            <div class="testi-loc" data-i18n="testi.t1.loc">Buenos Aires, Argentina</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-i18n="testi.t2.text">"Marco me diseñó una manga geométrica que es una obra de arte. Vine desde Brasil solo para tatuarme acá. Valió cada kilómetro. El estudio es súper profesional."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rafael O.</div>
+            <div class="testi-loc" data-i18n="testi.t2.loc">São Paulo, Brasil</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-i18n="testi.t3.text">"Valentina convirtió mi idea vaga en la acuarela más hermosa. Es un proceso increíble, te guía todo el tiempo. Me fui con algo que va a durar toda mi vida."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">C</div>
+          <div>
+            <div class="testi-name">Camila V.</div>
+            <div class="testi-loc" data-i18n="testi.t3.loc">Montevideo, Uruguay</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="background:var(--bg2)">
+  <div class="section-wrap">
+    <div class="section-head">
+      <div class="section-label" data-i18n="contact.label">Contacto</div>
+      <h2 class="section-title reveal">
+        <span data-i18n="contact.title1">EMPECEMOS</span><br>
+        <em data-i18n="contact.title2">TU HISTORIA</em>
+      </h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3 data-i18n="contact.h3">¿Tenés una idea?</h3>
+        <p data-i18n="contact.intro">Contanos qué querés hacer. Te respondemos en menos de 24 horas con una consulta sin costo.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-item-label" data-i18n="contact.address.label">Dirección</div>
+              <div class="contact-item-val">Calle El Remanso 345, Punta del Este<br>Maldonado, Uruguay</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div>
+              <div class="contact-item-label">WhatsApp</div>
+              <div class="contact-item-val"><a href="https://wa.me/59891234567" style="color:var(--text);transition:color var(--tr)" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text)'">+598 91 234 567</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val">hola@mareanegrink.uy</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-item-label" data-i18n="contact.hours.label">Horario</div>
+              <div class="contact-item-val" data-i18n="contact.hours.val">Lun–Sáb · 11:00 a 20:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre" data-i18n="form.name">Nombre</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required placeholder="tu@email.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="whatsapp">WhatsApp</label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="+598 9X XXX XXX">
+            </div>
+            <div class="form-group">
+              <label for="artista" data-i18n="form.artist">Artista preferido</label>
+              <select id="artista" name="artista">
+                <option value="" data-i18n="form.any">Sin preferencia</option>
+                <option value="luna">Luna — Realismo / Fine Line</option>
+                <option value="marco">Marco — Blackwork / Geométrico</option>
+                <option value="valentina">Valentina — Acuarela / Neo Trad</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="estilo" data-i18n="form.style">Estilo</label>
+            <select id="estilo" name="estilo">
+              <option value="" data-i18n="form.stylesel">Elegí un estilo</option>
+              <option value="realismo" data-i18n="styles.s1.name">Realismo</option>
+              <option value="blackwork" data-i18n="styles.s2.name">Blackwork</option>
+              <option value="fineline" data-i18n="styles.s3.name">Fine Line</option>
+              <option value="acuarela" data-i18n="styles.s4.name">Acuarela</option>
+              <option value="geometrico" data-i18n="styles.s5.name">Geométrico</option>
+              <option value="neotradicional" data-i18n="styles.s6.name">Neo Tradicional</option>
+              <option value="otro" data-i18n="form.other">Otro / No sé</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje" data-i18n="form.message">Tu idea</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Contanos tu idea, tamaño aproximado, zona del cuerpo y cualquier referencia que tengas..."></textarea>
+          </div>
+          <button type="submit" class="form-submit" data-i18n="form.submit">Enviar consulta</button>
+        </form>
+        <div class="form-success" id="form-success">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3 data-i18n="form.success.title">¡Mensaje enviado!</h3>
+          <p data-i18n="form.success.desc">Te respondemos en menos de 24hs. ¡Gracias por elegirnos!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">MAREA<span>·</span>NEGRA</div>
+      <p data-i18n="footer.desc">Arte que permanece. Estudio de tatuajes premium en Punta del Este, Uruguay. Cada trazo cuenta tu historia.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        </a>
+        <a class="social-btn" href="#" aria-label="TikTok">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.28 6.28 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.99a8.16 8.16 0 004.78 1.53V7.08a4.85 4.85 0 01-1.01-.39z"/></svg>
+        </a>
+        <a class="social-btn" href="#" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.nav">Navegación</h4>
+      <ul>
+        <li><a href="#inicio" data-i18n="footer.home">Inicio</a></li>
+        <li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li>
+        <li><a href="#estilos" data-i18n="nav.styles">Estilos</a></li>
+        <li><a href="#galeria" data-i18n="nav.gallery">Galería</a></li>
+        <li><a href="#artistas" data-i18n="nav.artists">Artistas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.styles">Estilos</h4>
+      <ul>
+        <li><a href="#estilos" data-i18n="styles.s1.name">Realismo</a></li>
+        <li><a href="#estilos" data-i18n="styles.s2.name">Blackwork</a></li>
+        <li><a href="#estilos" data-i18n="styles.s3.name">Fine Line</a></li>
+        <li><a href="#estilos" data-i18n="styles.s4.name">Acuarela</a></li>
+        <li><a href="#estilos" data-i18n="styles.s5.name">Geométrico</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.contact">Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/59891234567">WhatsApp</a></li>
+        <li><a href="mailto:hola@mareanegrink.uy">Email</a></li>
+        <li><a href="https://maps.google.com" target="_blank" data-i18n="footer.map">Ver en mapa</a></li>
+        <li><a href="#contacto" data-i18n="footer.book">Reservar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Marea Negra Ink · Punta del Este, Uruguay</span>
+    <span class="footer-love">Hecho con <span>♥</span> en Punta del Este</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a id="wa-float" href="https://wa.me/59891234567?text=Hola%20Marea%20Negra%20Ink!%20Me%20gustaría%20consultar%20sobre%20un%20tatuaje." target="_blank" aria-label="WhatsApp">
+  <span class="wa-tooltip" data-i18n="wa.tooltip">Hablemos por WhatsApp</span>
+  <div class="wa-btn">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </div>
+</a>
+
+<script>
+// ── i18n TRANSLATIONS ──────────────────────────────────────
+const TRANSLATIONS = {
+  es: {
+    'nav.about':'Nosotros','nav.styles':'Estilos','nav.gallery':'Galería',
+    'nav.artists':'Artistas','nav.contact':'Contacto','nav.cta':'Reservar',
+    'hero.eyebrow':'Punta del Este · Uruguay',
+    'hero.title1':'ARTE','hero.title2':'EN TU','hero.title3':'PIEL',
+    'hero.subtitle':'Tatuajes que cuentan historias. Arte que trasciende. Un estudio donde cada trazo es una obra permanente.',
+    'hero.cta1':'Reservar sesión','hero.cta2':'Ver portfolio','hero.scroll':'scroll',
+    'stats.years':'Años de arte','stats.tattoos':'Tatuajes únicos',
+    'stats.artists':'Artistas','stats.rating':'Rating Google',
+    'about.label':'Nuestra historia','about.badge':'Años en Punta',
+    'about.title1':'Tinta.','about.title2':'Arte.','about.title3':'Identidad.',
+    'about.p1':'Somos Marea Negra Ink, el estudio de tatuajes premium de Punta del Este. Nacimos de la pasión por el arte corporal y el amor por esta ciudad única, donde el océano Atlántico se encuentra con el lujo y la creatividad.',
+    'about.p2':'Cada diseño es una conversación entre el artista y vos. Usamos tintas de la más alta calidad, técnicas de vanguardia y creamos en un ambiente seguro, esterilizado y lleno de inspiración.',
+    'about.pillar1.title':'Esterilización total','about.pillar1.desc':'Protocolo médico en cada sesión. Tu seguridad es lo primero.',
+    'about.pillar2.title':'Arte personalizado','about.pillar2.desc':'Cada diseño es único. Nunca repetimos un tatuaje.',
+    'about.pillar3.title':'Esencia Punta del Este','about.pillar3.desc':'Estética atlántica, alma uruguaya, nivel internacional.',
+    'about.pillar4.title':'Tintas premium','about.pillar4.desc':'Importadas de Europa. Colores vivos que duran décadas.',
+    'styles.label':'Lo que hacemos','styles.title1':'NUESTROS','styles.title2':'ESTILOS',
+    'styles.s1.name':'Realismo','styles.s1.desc':'Retratos, naturaleza y escenas con una fidelidad fotográfica impresionante. Luz, sombra y textura en cada milímetro.','styles.s1.tag':'Hiperrealismo · Retratos',
+    'styles.s2.name':'Blackwork','styles.s2.desc':'Tinta negra pura. Diseños audaces, contrastes dramáticos y patrones que hablan sin necesitar color.','styles.s2.tag':'Tribal · Ilustración · Dark',
+    'styles.s3.name':'Fine Line','styles.s3.desc':'Líneas ultrafinas, detalles minuciosos. Delicadeza convertida en arte permanente sobre tu piel.','styles.s3.tag':'Minimalismo · Delicado',
+    'styles.s4.name':'Acuarela','styles.s4.desc':'Manchas de color fluido, sin contornos rígidos. Como pintar sobre lienzo, pero el lienzo sos vos.','styles.s4.tag':'Color · Expresionismo',
+    'styles.s5.name':'Geométrico','styles.s5.desc':'Precisión matemática, simetría perfecta. Formas que conectan el arte con el cosmos.','styles.s5.tag':'Mandala · Sagrado · Exactitud',
+    'styles.s6.name':'Neo Tradicional','styles.s6.desc':'Lo clásico reinventado. Colores vibrantes, líneas sólidas y motivos que honran la historia del tatuaje.','styles.s6.tag':'Old School · Moderno',
+    'gallery.label':'Portfolio','gallery.title1':'NUESTRO','gallery.title2':'TRABAJO',
+    'gallery.subtitle':'Cada pieza es única. Explorá nuestro portfolio y encontrá la inspiración para tu próxima obra.',
+    'artists.label':'El equipo','artists.title1':'NUESTROS','artists.title2':'ARTISTAS',
+    'artists.a1.specialty':'Realismo · Fine Line',
+    'artists.a1.bio':'10 años convirtiendo emociones en arte permanente. Luna trabaja con una sensibilidad única que hace que cada retrato cobre vida.',
+    'artists.a2.specialty':'Blackwork · Geométrico',
+    'artists.a2.bio':'Especialista en geometría sagrada y blackwork. Sus diseños geométricos son reconocidos en toda América del Sur.',
+    'artists.a3.specialty':'Acuarela · Neo Tradicional',
+    'artists.a3.bio':'Colorista excepcional con formación en bellas artes. Sus acuarelas en piel son explosiones de vida y expresión.',
+    'artists.viewwork':'Ver trabajo',
+    'process.label':'Cómo funciona','process.title1':'TU CAMINO','process.title2':'A LA TINTA',
+    'process.s1.title':'Consulta inicial','process.s1.desc':'Hablamos sobre tu idea, el estilo que buscás y el lugar en el cuerpo. Sin compromiso.',
+    'process.s2.title':'Diseño custom','process.s2.desc':'Tu artista crea un diseño exclusivo para vos. Lo refinamos juntos hasta que sea perfecto.',
+    'process.s3.title':'Reservás tu sesión','process.s3.desc':'Elegís fecha y horario. Un depósito reserva tu lugar con el artista.',
+    'process.s4.title':'Arte para siempre','process.s4.desc':'El día de la sesión, te recibimos, preparamos todo y creamos tu obra. Para toda la vida.',
+    'testi.label':'Qué dicen','testi.title':'CLIENTES\nQUE VOLVIERON',
+    'testi.t1.text':'"Luna es una artista increíble. Me hizo un retrato de mi abuela que me hace llorar cada vez que lo veo. El detalle es fotográfico. Los mejores de Uruguay sin duda."',
+    'testi.t1.loc':'Buenos Aires, Argentina',
+    'testi.t2.text':'"Marco me diseñó una manga geométrica que es una obra de arte. Vine desde Brasil solo para tatuarme acá. Valió cada kilómetro. El estudio es súper profesional."',
+    'testi.t2.loc':'São Paulo, Brasil',
+    'testi.t3.text':'"Valentina convirtió mi idea vaga en la acuarela más hermosa. Es un proceso increíble, te guía todo el tiempo. Me fui con algo que va a durar toda mi vida."',
+    'testi.t3.loc':'Montevideo, Uruguay',
+    'contact.label':'Contacto','contact.title1':'EMPECEMOS','contact.title2':'TU HISTORIA',
+    'contact.h3':'¿Tenés una idea?',
+    'contact.intro':'Contanos qué querés hacer. Te respondemos en menos de 24 horas con una consulta sin costo.',
+    'contact.address.label':'Dirección',
+    'contact.hours.label':'Horario','contact.hours.val':'Lun–Sáb · 11:00 a 20:00',
+    'form.name':'Nombre','form.artist':'Artista preferido','form.any':'Sin preferencia',
+    'form.style':'Estilo','form.stylesel':'Elegí un estilo','form.other':'Otro / No sé',
+    'form.message':'Tu idea','form.submit':'Enviar consulta',
+    'form.success.title':'¡Mensaje enviado!','form.success.desc':'Te respondemos en menos de 24hs. ¡Gracias por elegirnos!',
+    'footer.desc':'Arte que permanece. Estudio de tatuajes premium en Punta del Este, Uruguay. Cada trazo cuenta tu historia.',
+    'footer.nav':'Navegación','footer.home':'Inicio','footer.styles':'Estilos',
+    'footer.contact':'Contacto','footer.map':'Ver en mapa','footer.book':'Reservar',
+    'wa.tooltip':'Hablemos por WhatsApp'
+  },
+  en: {
+    'nav.about':'About','nav.styles':'Styles','nav.gallery':'Gallery',
+    'nav.artists':'Artists','nav.contact':'Contact','nav.cta':'Book Now',
+    'hero.eyebrow':'Punta del Este · Uruguay',
+    'hero.title1':'ART','hero.title2':'ON YOUR','hero.title3':'SKIN',
+    'hero.subtitle':'Tattoos that tell stories. Art that transcends. A studio where every stroke is a permanent masterpiece.',
+    'hero.cta1':'Book a session','hero.cta2':'View portfolio','hero.scroll':'scroll',
+    'stats.years':'Years of art','stats.tattoos':'Unique tattoos',
+    'stats.artists':'Artists','stats.rating':'Google rating',
+    'about.label':'Our story','about.badge':'Years in Punta',
+    'about.title1':'Ink.','about.title2':'Art.','about.title3':'Identity.',
+    'about.p1':'We are Marea Negra Ink, Punta del Este\'s premium tattoo studio. Born from a passion for body art and love for this unique city, where the Atlantic Ocean meets luxury and creativity.',
+    'about.p2':'Every design is a conversation between artist and you. We use the highest quality inks, cutting-edge techniques, and create in a safe, sterile and inspiring environment.',
+    'about.pillar1.title':'Full sterilization','about.pillar1.desc':'Medical protocol every session. Your safety comes first.',
+    'about.pillar2.title':'Custom art','about.pillar2.desc':'Every design is unique. We never repeat a tattoo.',
+    'about.pillar3.title':'Punta del Este soul','about.pillar3.desc':'Atlantic aesthetics, Uruguayan soul, international level.',
+    'about.pillar4.title':'Premium inks','about.pillar4.desc':'Imported from Europe. Vivid colors that last decades.',
+    'styles.label':'What we do','styles.title1':'OUR','styles.title2':'STYLES',
+    'styles.s1.name':'Realism','styles.s1.desc':'Portraits, nature and scenes with stunning photographic fidelity. Light, shadow and texture in every millimeter.','styles.s1.tag':'Hyperrealism · Portraits',
+    'styles.s2.name':'Blackwork','styles.s2.desc':'Pure black ink. Bold designs, dramatic contrasts and patterns that speak without needing color.','styles.s2.tag':'Tribal · Illustration · Dark',
+    'styles.s3.name':'Fine Line','styles.s3.desc':'Ultra-thin lines, meticulous details. Delicacy turned into permanent art on your skin.','styles.s3.tag':'Minimalism · Delicate',
+    'styles.s4.name':'Watercolor','styles.s4.desc':'Fluid color splashes, no rigid outlines. Like painting on canvas, but the canvas is you.','styles.s4.tag':'Color · Expressionism',
+    'styles.s5.name':'Geometric','styles.s5.desc':'Mathematical precision, perfect symmetry. Forms that connect art with the cosmos.','styles.s5.tag':'Mandala · Sacred · Precision',
+    'styles.s6.name':'Neo Traditional','styles.s6.desc':'The classic reinvented. Vibrant colors, solid lines and motifs that honor tattoo history.','styles.s6.tag':'Old School · Modern',
+    'gallery.label':'Portfolio','gallery.title1':'OUR','gallery.title2':'WORK',
+    'gallery.subtitle':'Every piece is unique. Explore our portfolio and find inspiration for your next piece.',
+    'artists.label':'The team','artists.title1':'OUR','artists.title2':'ARTISTS',
+    'artists.a1.specialty':'Realism · Fine Line',
+    'artists.a1.bio':'10 years turning emotions into permanent art. Luna works with a unique sensitivity that makes every portrait come alive.',
+    'artists.a2.specialty':'Blackwork · Geometric',
+    'artists.a2.bio':'Sacred geometry and blackwork specialist. His geometric designs are recognized throughout South America.',
+    'artists.a3.specialty':'Watercolor · Neo Traditional',
+    'artists.a3.bio':'Exceptional colorist with a fine arts background. Her skin watercolors are explosions of life and expression.',
+    'artists.viewwork':'See work',
+    'process.label':'How it works','process.title1':'YOUR PATH','process.title2':'TO INK',
+    'process.s1.title':'Initial consult','process.s1.desc':'We talk about your idea, the style you want and placement. No commitment required.',
+    'process.s2.title':'Custom design','process.s2.desc':'Your artist creates an exclusive design. We refine it together until it\'s perfect.',
+    'process.s3.title':'Book your session','process.s3.desc':'Choose date and time. A deposit holds your spot with the artist.',
+    'process.s4.title':'Art forever','process.s4.desc':'On session day, we welcome you, prepare everything and create your artwork. For life.',
+    'testi.label':'What they say','testi.title':'CLIENTS\nWHO CAME BACK',
+    'testi.t1.text':'"Luna is an incredible artist. She did a portrait of my grandmother that makes me cry every time I see it. The detail is photographic. The best in Uruguay without a doubt."',
+    'testi.t1.loc':'Buenos Aires, Argentina',
+    'testi.t2.text':'"Marco designed a geometric sleeve that is a work of art. I came from Brazil just to get tattooed here. Worth every kilometer. The studio is super professional."',
+    'testi.t2.loc':'São Paulo, Brazil',
+    'testi.t3.text':'"Valentina turned my vague idea into the most beautiful watercolor. It\'s an incredible process, she guides you the whole time. I left with something that will last my whole life."',
+    'testi.t3.loc':'Montevideo, Uruguay',
+    'contact.label':'Contact','contact.title1':'LET\'S START','contact.title2':'YOUR STORY',
+    'contact.h3':'Got an idea?',
+    'contact.intro':'Tell us what you want. We reply within 24 hours with a free consultation.',
+    'contact.address.label':'Address',
+    'contact.hours.label':'Hours','contact.hours.val':'Mon–Sat · 11:00 am to 8:00 pm',
+    'form.name':'Name','form.artist':'Preferred artist','form.any':'No preference',
+    'form.style':'Style','form.stylesel':'Choose a style','form.other':'Other / Not sure',
+    'form.message':'Your idea','form.submit':'Send inquiry',
+    'form.success.title':'Message sent!','form.success.desc':'We\'ll reply within 24h. Thank you for choosing us!',
+    'footer.desc':'Art that remains. Premium tattoo studio in Punta del Este, Uruguay. Every line tells your story.',
+    'footer.nav':'Navigation','footer.home':'Home','footer.styles':'Styles',
+    'footer.contact':'Contact','footer.map':'View on map','footer.book':'Book',
+    'wa.tooltip':'Chat on WhatsApp'
+  },
+  pt: {
+    'nav.about':'Sobre nós','nav.styles':'Estilos','nav.gallery':'Galeria',
+    'nav.artists':'Artistas','nav.contact':'Contato','nav.cta':'Reservar',
+    'hero.eyebrow':'Punta del Este · Uruguai',
+    'hero.title1':'ARTE','hero.title2':'NA SUA','hero.title3':'PELE',
+    'hero.subtitle':'Tatuagens que contam histórias. Arte que transcende. Um estúdio onde cada traço é uma obra permanente.',
+    'hero.cta1':'Reservar sessão','hero.cta2':'Ver portfólio','hero.scroll':'scroll',
+    'stats.years':'Anos de arte','stats.tattoos':'Tatuagens únicas',
+    'stats.artists':'Artistas','stats.rating':'Avaliação Google',
+    'about.label':'Nossa história','about.badge':'Anos em Punta',
+    'about.title1':'Tinta.','about.title2':'Arte.','about.title3':'Identidade.',
+    'about.p1':'Somos Marea Negra Ink, o estúdio de tatuagem premium de Punta del Este. Nascemos da paixão pela arte corporal e do amor por esta cidade única, onde o Oceano Atlântico encontra o luxo e a criatividade.',
+    'about.p2':'Cada design é uma conversa entre o artista e você. Usamos tintas da mais alta qualidade, técnicas de vanguarda e criamos em um ambiente seguro, esterilizado e cheio de inspiração.',
+    'about.pillar1.title':'Esterilização total','about.pillar1.desc':'Protocolo médico em cada sessão. Sua segurança vem primeiro.',
+    'about.pillar2.title':'Arte personalizada','about.pillar2.desc':'Cada design é único. Nunca repetimos uma tatuagem.',
+    'about.pillar3.title':'Essência Punta del Este','about.pillar3.desc':'Estética atlântica, alma uruguaia, nível internacional.',
+    'about.pillar4.title':'Tintas premium','about.pillar4.desc':'Importadas da Europa. Cores vivas que duram décadas.',
+    'styles.label':'O que fazemos','styles.title1':'NOSSOS','styles.title2':'ESTILOS',
+    'styles.s1.name':'Realismo','styles.s1.desc':'Retratos, natureza e cenas com uma fidelidade fotográfica impressionante. Luz, sombra e textura em cada milímetro.','styles.s1.tag':'Hiperrealismo · Retratos',
+    'styles.s2.name':'Blackwork','styles.s2.desc':'Tinta preta pura. Designs ousados, contrastes dramáticos e padrões que falam sem precisar de cor.','styles.s2.tag':'Tribal · Ilustração · Dark',
+    'styles.s3.name':'Fine Line','styles.s3.desc':'Linhas ultrafinas, detalhes minuciosos. Delicadeza transformada em arte permanente na sua pele.','styles.s3.tag':'Minimalismo · Delicado',
+    'styles.s4.name':'Aquarela','styles.s4.desc':'Manchas de cor fluida, sem contornos rígidos. Como pintar em tela, mas a tela é você.','styles.s4.tag':'Cor · Expressionismo',
+    'styles.s5.name':'Geométrico','styles.s5.desc':'Precisão matemática, simetria perfeita. Formas que conectam a arte ao cosmos.','styles.s5.tag':'Mandala · Sagrado · Exatidão',
+    'styles.s6.name':'Neo Tradicional','styles.s6.desc':'O clássico reinventado. Cores vibrantes, linhas sólidas e motivos que honram a história da tatuagem.','styles.s6.tag':'Old School · Moderno',
+    'gallery.label':'Portfólio','gallery.title1':'NOSSO','gallery.title2':'TRABALHO',
+    'gallery.subtitle':'Cada peça é única. Explore nosso portfólio e encontre inspiração para sua próxima obra.',
+    'artists.label':'A equipe','artists.title1':'NOSSOS','artists.title2':'ARTISTAS',
+    'artists.a1.specialty':'Realismo · Fine Line',
+    'artists.a1.bio':'10 anos transformando emoções em arte permanente. Luna trabalha com uma sensibilidade única que faz cada retrato ganhar vida.',
+    'artists.a2.specialty':'Blackwork · Geométrico',
+    'artists.a2.bio':'Especialista em geometria sagrada e blackwork. Seus designs geométricos são reconhecidos em toda a América do Sul.',
+    'artists.a3.specialty':'Aquarela · Neo Tradicional',
+    'artists.a3.bio':'Colorista excepcional com formação em belas artes. Suas aquarelas na pele são explosões de vida e expressão.',
+    'artists.viewwork':'Ver trabalho',
+    'process.label':'Como funciona','process.title1':'SEU CAMINHO','process.title2':'À TINTA',
+    'process.s1.title':'Consulta inicial','process.s1.desc':'Conversamos sobre sua ideia, o estilo que procura e o local no corpo. Sem compromisso.',
+    'process.s2.title':'Design custom','process.s2.desc':'Seu artista cria um design exclusivo para você. Refinamos juntos até ficar perfeito.',
+    'process.s3.title':'Reserve sua sessão','process.s3.desc':'Escolha data e horário. Um depósito reserva seu lugar com o artista.',
+    'process.s4.title':'Arte para sempre','process.s4.desc':'No dia da sessão, te recebemos, preparamos tudo e criamos sua obra. Para toda a vida.',
+    'testi.label':'O que dizem','testi.title':'CLIENTES\nQUE VOLTARAM',
+    'testi.t1.text':'"Luna é uma artista incrível. Ela fez um retrato da minha avó que me faz chorar toda vez que vejo. O detalhe é fotográfico. Os melhores do Uruguai sem dúvida."',
+    'testi.t1.loc':'Buenos Aires, Argentina',
+    'testi.t2.text':'"Marco me desenhou uma manga geométrica que é uma obra de arte. Vim do Brasil só para tatuar aqui. Valeu cada quilômetro. O estúdio é super profissional."',
+    'testi.t2.loc':'São Paulo, Brasil',
+    'testi.t3.text':'"Valentina transformou minha ideia vaga na aquarela mais linda. É um processo incrível, ela guia você o tempo todo. Fui com algo que vai durar a vida toda."',
+    'testi.t3.loc':'Montevidéu, Uruguai',
+    'contact.label':'Contato','contact.title1':'VAMOS COMEÇAR','contact.title2':'SUA HISTÓRIA',
+    'contact.h3':'Tem uma ideia?',
+    'contact.intro':'Conte-nos o que quer fazer. Respondemos em menos de 24 horas com uma consulta gratuita.',
+    'contact.address.label':'Endereço',
+    'contact.hours.label':'Horário','contact.hours.val':'Seg–Sáb · 11:00 às 20:00',
+    'form.name':'Nome','form.artist':'Artista preferido','form.any':'Sem preferência',
+    'form.style':'Estilo','form.stylesel':'Escolha um estilo','form.other':'Outro / Não sei',
+    'form.message':'Sua ideia','form.submit':'Enviar consulta',
+    'form.success.title':'Mensagem enviada!','form.success.desc':'Respondemos em menos de 24h. Obrigado por nos escolher!',
+    'footer.desc':'Arte que permanece. Estúdio de tatuagem premium em Punta del Este, Uruguai. Cada traço conta sua história.',
+    'footer.nav':'Navegação','footer.home':'Início','footer.styles':'Estilos',
+    'footer.contact':'Contato','footer.map':'Ver no mapa','footer.book':'Reservar',
+    'wa.tooltip':'Fale pelo WhatsApp'
+  }
+};
+
+// ── LANGUAGE ────────────────────────────────────────────────
+let currentLang = localStorage.getItem('mn-lang') || detectLang();
+function detectLang() {
+  const nav = (navigator.language || navigator.userLanguage || 'es').toLowerCase();
+  if (nav.startsWith('pt')) return 'pt';
+  if (nav.startsWith('en')) return 'en';
+  return 'es';
+}
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('mn-lang', lang);
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase() === lang);
+  });
+  applyTranslations();
+}
+function applyTranslations() {
+  const t = TRANSLATIONS[currentLang] || TRANSLATIONS.es;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+}
+
+// ── NAV SCROLL ──────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── MOBILE MENU ─────────────────────────────────────────────
+function toggleMenu() {
+  document.getElementById('burger').classList.toggle('open');
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ── HERO LOAD ───────────────────────────────────────────────
+window.addEventListener('load', () => {
+  document.getElementById('inicio').classList.add('loaded');
+});
+
+// ── PRELOADER ───────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hide');
+  }, 1800);
+});
+
+// ── SCROLL REVEAL ───────────────────────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── COUNTER ANIMATION ───────────────────────────────────────
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 1800;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current).toLocaleString();
+    if (current >= target) clearInterval(timer);
+  }, 16);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('#stats').forEach(el => counterObserver.observe(el));
+
+// ── GALLERY CAROUSEL ────────────────────────────────────────
+(function() {
+  const track = document.getElementById('gallery-track');
+  const slides = track.querySelectorAll('.gallery-slide');
+  const dotsContainer = document.getElementById('gallery-dots');
+  let current = 0;
+  let slidesPerView = getSlidesPerView();
+  let maxIndex = Math.max(0, slides.length - slidesPerView);
+  let autoTimer;
+
+  function getSlidesPerView() {
+    if (window.innerWidth < 640) return 1;
+    if (window.innerWidth < 1024) return 2;
+    return 3;
+  }
+
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    const total = Math.ceil(slides.length / slidesPerView);
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('div');
+      d.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goTo(i * slidesPerView);
+      dotsContainer.appendChild(d);
+    }
+  }
+
+  function goTo(idx) {
+    slidesPerView = getSlidesPerView();
+    maxIndex = Math.max(0, slides.length - slidesPerView);
+    current = Math.max(0, Math.min(idx, maxIndex));
+    const slideW = slides[0].offsetWidth + 15;
+    track.style.transform = `translateX(-${current * slideW}px)`;
+    dotsContainer.querySelectorAll('.gallery-dot').forEach((d, i) => {
+      d.classList.toggle('active', Math.floor(current / slidesPerView) === i);
+    });
+    resetAuto();
+  }
+
+  function next() { goTo(current + 1 > maxIndex ? 0 : current + 1); }
+  function prev() { goTo(current === 0 ? maxIndex : current - 1); }
+
+  function resetAuto() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(next, 4000);
+  }
+
+  document.getElementById('gallery-next').onclick = next;
+  document.getElementById('gallery-prev').onclick = prev;
+
+  // Touch/swipe
+  let touchX = 0;
+  track.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) dx > 0 ? prev() : next();
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    slidesPerView = getSlidesPerView();
+    maxIndex = Math.max(0, slides.length - slidesPerView);
+    buildDots();
+    goTo(0);
+  });
+
+  buildDots();
+  resetAuto();
+})();
+
+// ── FORM SUBMIT ─────────────────────────────────────────────
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('.form-submit');
+  btn.textContent = '...';
+  btn.disabled = true;
+  setTimeout(() => {
+    form.style.display = 'none';
+    document.getElementById('form-success').classList.add('show');
+  }, 1200);
+}
+
+// ── SMOOTH SCROLL ───────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    const target = document.querySelector(id);
+    if (target) {
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 68;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// ── INIT ─────────────────────────────────────────────────────
+setLang(currentLang);
+</script>
+</body>
+</html>
